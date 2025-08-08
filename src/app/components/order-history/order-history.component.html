@@ -1,0 +1,29 @@
+<div *ngIf="orders.length === 0">
+    <p>You have not placed any orders yet.</p>
+</div>
+
+<div *ngFor="let order of getTopFiveOrders()" class="order">
+    <h3>Order ID: {{ order.id }}</h3>
+    <p>Status: {{ order.orderStatus }}</p>
+    <p>Delivery Date: {{ order.orderDate | date }}</p>
+    <h4>Order Items:</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Quantity</th>
+                <th>Price per Unit</th>
+                <th>Total Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of order.orderItems">
+                <td>{{ item.productName }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ (item.priceAtPurchase / item.quantity) | currency: "INR" }}</td>
+                <td>{{ item.priceAtPurchase | currency: "INR" }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>Total Amount: {{ order.totalAmount | currency: "INR" }}</p>
+</div>

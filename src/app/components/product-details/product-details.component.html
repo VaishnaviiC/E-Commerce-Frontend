@@ -1,0 +1,8 @@
+<div *ngIf="product" class="product-details">
+  <img [src]="product.imageUrl" [alt]="product.name" />
+  <h1>{{ product.name }}</h1>
+  <p>Category: {{ product.category }}</p>
+  <p>Price: {{ product.price | currency: 'INR' }}</p>
+  <p>{{ product.description }}</p>
+  <button (click)="goBack()">Back to Products</button>
+</div>

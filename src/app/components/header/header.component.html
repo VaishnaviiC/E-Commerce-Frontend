@@ -1,0 +1,49 @@
+<header class="header">
+  <div class="site-name" (click)="router.navigate(['/'])" title="Home">Shopster</div>
+
+  <div class="search-container">
+    <input type="text" class="search-bar" placeholder="Search for products, brands, and more"
+      [(ngModel)]="searchKeyword" (keyup.enter)="onSearch()" />
+    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+  </div>
+
+  <div class="header-actions">
+    <button *ngIf="!headerService.isLoggedIn()" class="header-btn"
+      (click)="router.navigate(['/signup'])">Signup</button>
+    <button *ngIf="!headerService.isLoggedIn()" class="header-btn" (click)="router.navigate(['/login'])">Login</button>
+
+    <div class="cart-icon" title="Cart">
+      <a (click)="router.navigate(['/cart'])">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </a>
+    </div>
+
+    <div class="user-info">
+      <i *ngIf="!headerService.isLoggedIn()" class="fa-solid fa-user" title="Login"></i>
+      <span *ngIf="!headerService.isLoggedIn()">Guest</span>
+      <i *ngIf="headerService.isLoggedIn()" class="fa-solid fa-user" title="Login"></i>
+      <div class="dropdown" *ngIf="headerService.isLoggedIn()">
+        <span class="dropdown-trigger" (click)="toggleDropdown()">
+          Welcome, {{ headerService.firstName() }} <i class="fa fa-chevron-down"></i>
+        </span>
+        <ul class="dropdown-menu" *ngIf="isDropdownOpen">
+          <li (click)="navigateTo('order-history')">Order History</li>
+        </ul>
+      </div>
+    </div>
+
+    <button *ngIf="headerService.isLoggedIn()" class="header-btn" (click)="onLogout()">Logout</button>
+  </div>
+</header>
+
+<div class="popup-backdrop" *ngIf="showLogoutPopup">
+  <div class="popup">
+    <h3>Confirm Logout</h3>
+    <p>Are you sure you want to logout?</p>
+    <div class="popup-actions">
+      <button class="confirm-btn" (click)="confirmLogout()">Confirm</button>
+      <button class="cancel-btn" (click)="cancelLogout()">Cancel</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,183 @@
+<div class="dialog">
+  <div class="dialog-header">
+    <h2>Sign Up</h2>
+    <button class="close-btn" (click)="closeDialog()">&#10005;</button>
+  </div>
+
+  <form [formGroup]="signupForm" (ngSubmit)="signup()" novalidate>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="firstName">First Name</label>
+        <input id="firstName" formControlName="firstName" type="text" />
+        <small class="error-message"
+          *ngIf="signupForm.get('firstName')?.hasError('required') && signupForm.get('firstName')?.touched">
+          First name is required.
+        </small>
+        <small class="error-message" *ngIf="signupForm.get('firstName')?.hasError('maxlength')">
+          First name cannot exceed 30 characters.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Last Name</label>
+        <input id="lastName" formControlName="lastName" type="text" />
+        <small class="error-message"
+          *ngIf="signupForm.get('lastName')?.hasError('required') && signupForm.get('lastName')?.touched">
+          Last name is required.
+        </small>
+        <small class="error-message" *ngIf="signupForm.get('lastName')?.hasError('maxlength')">
+          Last name cannot exceed 30 characters.
+        </small>
+      </div>
+    
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" formControlName="email" type="email" />
+        <small class="error-message"
+          *ngIf="signupForm.get('email')?.hasError('required') && signupForm.get('email')?.touched">
+          Email is required.
+        </small>
+        <small class="error-message" *ngIf="signupForm.get('email')?.hasError('pattern')">
+          Enter a valid email address.
+        </small>
+      </div>
+</div>
+
+<div class="form-row">
+
+      <div class="form-group">
+        <label for="phoneNumber">Phone Number</label>
+        <input id="phoneNumber" formControlName="phoneNumber" type="text" />
+        <small class="error-message"
+          *ngIf="signupForm.get('phoneNumber')?.hasError('required') && signupForm.get('phoneNumber')?.touched">
+          Phone number is required.
+        </small>
+        <small class="error-message" *ngIf="signupForm.get('phoneNumber')?.hasError('pattern')">
+          Phone number must be 10 digits.
+        </small>
+      </div>
+    
+      <div class="form-group">
+        <label for="address1">Address 1</label>
+        <input id="address1" formControlName="address1" type="text" />
+        <small class="error-message"
+          *ngIf="signupForm.get('address1')?.hasError('required') && signupForm.get('address1')?.touched">
+          Address is required.
+        </small>
+        <small class="error-message" *ngIf="signupForm.get('address1')?.hasError('maxlength')">
+          Address cannot exceed 30 characters.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="address2">Address 2</label>
+        <input id="address2" formControlName="address2" type="text" />
+        <small class="error-message"
+          *ngIf="signupForm.get('address2')?.hasError('required') && signupForm.get('address2')?.touched">
+          Address is required.
+        </small>
+        <small class="error-message" *ngIf="signupForm.get('address2')?.hasError('maxlength')">
+          Address cannot exceed 30 characters.
+        </small>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="country">Country</label>
+        <select id="country" formControlName="country">
+          <option *ngFor="let country of countries" [value]="country">{{ country }}</option>
+        </select>
+        <small class="error-message"
+          *ngIf="signupForm.get('country')?.hasError('required') && signupForm.get('country')?.touched">
+          Please select a country.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="state">State</label>
+        <select id="state" formControlName="state">
+          <option *ngFor="let state of states" [value]="state">{{ state }}</option>
+        </select>
+        <small class="error-message"
+          *ngIf="signupForm.get('state')?.hasError('required') && signupForm.get('state')?.touched">
+          Please select a state.
+        </small>
+      </div>
+    
+      <div class="form-group">
+        <label for="city">City</label>
+        <select id="city" formControlName="city">
+          <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+        </select>
+        <small class="error-message"
+          *ngIf="signupForm.get('city')?.hasError('required') && signupForm.get('city')?.touched">
+          Please select a city.
+        </small>
+      </div>
+</div>
+      <div class="form-row">
+      <div class="form-group">
+        <label for="pincode">Pincode</label>
+        <input id="pincode" formControlName="pincode" type="text" maxlength="6" />
+        <small class="error-message"
+          *ngIf="signupForm.get('pincode')?.hasError('required') && signupForm.get('pincode')?.touched">
+          Pincode is required.
+        </small>
+        <small class="error-message" *ngIf="signupForm.get('pincode')?.hasError('pattern')">
+          Pincode must be 6 digits.
+        </small>
+      </div>
+    
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" formControlName="username" type="text" />
+        <small class="error-message"
+          *ngIf="signupForm.get('username')?.hasError('required') && signupForm.get('username')?.touched">
+          Username is required.
+        </small>
+        <small class="error-message" *ngIf="signupForm.get('username')?.hasError('pattern')">
+          Username must be alphanumeric and up to 20 characters.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+        <input id="password" formControlName="password" [type]="isPasswordVisible ? 'text' : 'password'" />
+        <span class="eye-icon" (click)="togglePasswordVisibility()">
+          <i class="fa" [ngClass]="isPasswordVisible ? 'fa-eye-slash' : 'fa-eye'"></i>
+      </span>
+        </div>
+        <small class="error-message"
+          *ngIf="signupForm.get('password')?.hasError('required') && signupForm.get('password')?.touched">
+          Password is required.
+        </small>
+        <small class="error-message" *ngIf="signupForm.get('password')?.hasError('pattern')">
+          Password must be at least 8 characters long,, with one uppercase letter, one number, and one special
+          character.
+        </small>
+      </div>
+    </div>
+
+    <button type="submit">Sign Up</button>
+    <button type="button" (click)="resetForm()">Reset</button>
+  </form>
+
+  <p *ngIf="successMessage" class="success">{{ successMessage }}</p>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <p class="login-link">
+    Already a user? <a (click)="goToLogin()">Go to Login</a>
+  </p>
+
+  <div class="success-popup" *ngIf="isPopupVisible">
+    <div class="popup-content">
+      <div class="tick-icon">
+        <i class="fa fa-check-circle"></i>
+      </div>
+      <p class="success-message">You have successfully signed up! 😊</p>
+      <button (click)="closePopup()">OK</button>
+    </div>
+  </div>
+</div>

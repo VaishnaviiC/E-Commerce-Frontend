@@ -1,0 +1,68 @@
+<div class="auth-container">
+  <h2>Login</h2>
+  <button class="close-btn" (click)="closeDialog()">&#10005;</button>
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+    <div>
+      <label for="username">Username</label>
+      <input id="username" formControlName="username" type="text">
+    </div>
+    <div>
+      <label for="password">Password</label>
+      <div class="password-wrapper">
+        <input id="password" formControlName="password" [type]="isPasswordVisible ? 'text' : 'password'">
+        <span class="eye-icon" (click)="togglePasswordVisibility()">
+          <i class="fa" [ngClass]="isPasswordVisible ? 'fa-eye-slash' : 'fa-eye'"></i>
+        </span>
+      </div>
+    </div>
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
+
+  </form>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+
+  <p class="forgot-password">
+    <a (click)="openForgotPassword()">Forgot Password?</a>
+  </p> 
+
+  <p class="signup-link">
+    Not registered yet? <a (click)="goToSignup()">Go to Signup</a>
+  </p>
+
+  <div class="modal" [ngClass]="{'show': isForgotPasswordModalOpen}">
+    <div class="modal-content">
+      <h3>Reset Password</h3>
+      <form [formGroup]="forgotPasswordForm" (ngSubmit)="submitForgotPassword()">
+        <div>
+          <label for="fp-username">Username</label>
+          <input id="fp-username" formControlName="username" type="text">
+        </div>
+        <div class="password-wrapper">
+          <label for="fp-new-password">New Password</label>
+          <input id="fp-new-password" formControlName="newPassword" [type]="isNewPasswordVisible ? 'text' : 'password'">
+          <span class="eye-icon" (click)="toggleNewPasswordVisibility()">
+            <i class="fa" [ngClass]="isNewPasswordVisible ? 'fa-eye-slash' : 'fa-eye'"></i>
+          </span>
+          <div class="error" *ngIf="forgotPasswordForm.get('newPassword')?.invalid && forgotPasswordForm.get('newPassword')?.touched">
+            Password must be at least 8 characters long, with one uppercase letter, one number, and one special character.
+          </div>
+        </div>
+        <div class="password-wrapper">
+          <label for="fp-confirm-password">Confirm Password</label>
+          <input id="fp-confirm-password" formControlName="confirmPassword" [type]="isConfirmPasswordVisible ? 'text' : 'password'">
+          <span class="eye-icon" (click)="toggleConfirmPasswordVisibility()">
+            <i class="fa" [ngClass]="isConfirmPasswordVisible ? 'fa-eye-slash' : 'fa-eye'"></i>
+          </span>
+        </div>
+  
+        <div class="button-container">
+          <button type="submit" [disabled]="forgotPasswordForm.invalid" class="reset-btn">Reset Password</button>
+          <button type="button" (click)="closeForgotPasswordModal()" class="cancel-btn">Cancel</button>
+        </div>
+      </form>
+      <p class="error" *ngIf="forgotPasswordErrorMessage">{{ forgotPasswordErrorMessage }}</p>
+    </div>
+  </div>  
+</div>
